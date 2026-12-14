@@ -1,0 +1,33 @@
+{
+  "_comment": "Level 7 trading partner rules. Keys under 'partners' are payer IDs from 2010BB NM109; '*' applies to all payers. These are illustrative examples, not real payer requirements.",
+  "partners": {
+    "*": {
+      "name": "All payers",
+      "rules": [
+        {"id": "ALL-001", "type": "max_lines", "value": 50,
+         "message": "Claims may not exceed 50 service lines"}
+      ]
+    },
+    "PAYER01": {
+      "name": "Blue Sample Health",
+      "rules": [
+        {"id": "BSH-001", "type": "element_pattern", "segment": "NM1", "qualifier": "IL", "element": 9,
+         "pattern": "^[A-Z]{3}\\d{9}$", "message": "Member ID must be 3 letters followed by 9 digits"},
+        {"id": "BSH-002", "type": "max_claim_charge", "amount": "10000.00"},
+        {"id": "BSH-003", "type": "required_segment", "segment": "REF", "qualifier": "G1",
+         "when_procedure": "^(7[0-6]\\d{3})$", "message": "Prior authorization (REF*G1) required for advanced imaging"},
+        {"id": "BSH-004", "type": "disallowed_procedures", "codes": ["99499"]},
+        {"id": "BSH-005", "type": "allowed_values", "segment": "SBR", "element": 9, "values": ["CI", "HM", "BL"],
+         "message": "Payer accepts only commercial, HMO or BCBS claim filing codes"},
+        {"id": "BSH-006", "type": "receiver_id", "value": "RECV6789", "severity": "warning"}
+      ]
+    },
+    "PAYER02": {
+      "name": "Acme Mutual",
+      "rules": [
+        {"id": "ACM-001", "type": "element_pattern", "segment": "NM1", "qualifier": "IL", "element": 9,
+         "pattern": "^XYZ\\d{9}$", "message": "Acme Mutual member IDs start with XYZ followed by 9 digits"}
+      ]
+    }
+  }
+}

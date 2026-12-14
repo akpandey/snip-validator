@@ -1,0 +1,19 @@
+[project]
+name = "snip-validator"
+version = "0.1.0"
+description = "WEDI SNIP Level 1-7 validator for HIPAA X12 837P (005010X222A1)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+snip-validate = "snip_validator.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["snip_validator*"]
